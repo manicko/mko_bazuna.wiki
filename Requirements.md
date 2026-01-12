@@ -1,3 +1,4 @@
+```
 django==5.1.2  # Core framework
 psycopg2-binary==2.9.9  # Для PostgreSQL
 django-allauth==0.63.6  # Регистрация с Telegram/phone
@@ -10,5 +11,6 @@ telethon  # Бот для размещения объявлений
 celery==5.4.0  # Опционально для async задач (фильтры объявлений)
 redis==5.1.1  # Для Celery (если используем)
 pytest==8.3.3  # Тесты для надежности
-
 pydantic
+
+```
