@@ -50,6 +50,7 @@ ads
 ├── created_at
 ├── updated_at
 ├── published_at
+├── currency (VARCHAR(3) DEFAULT 'EUR')
 ├── search_vector (TSVECTOR)
 ```
 
@@ -127,6 +128,7 @@ ad_tags
 ```
 cities
 ├── id (PK)
+├── country_code
 ├── name (VARCHAR)
 ├── region (VARCHAR)
 ├── slug (VARCHAR)
