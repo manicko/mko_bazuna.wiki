@@ -22,8 +22,8 @@ users
 ```
 ---
 
-### users 
-— пользователи
+### users — пользователи
+
 ```
 users
 ├── id (PK)
@@ -34,8 +34,7 @@ users
 ├── created_at (TIMESTAMP)
 ```
 
-### ads 
-— объявления (ЕДИНАЯ таблица)
+### ads — объявления (ЕДИНАЯ таблица)
 
 ```
 ads
@@ -54,8 +53,7 @@ ads
 ├── search_vector (TSVECTOR)
 ```
 
-### categories
- — категории (дерево)
+### categories — категории (дерево)
 ```
 categories
 ├── id (PK)
@@ -69,10 +67,7 @@ categories
 path — очень важно для фильтрации
 
 
-### category_attributes
-
-— атрибуты категории, «какие поля должны быть у объявлений ЭТОЙ категории»
-
+### category_attributes — атрибуты категории, «какие поля должны быть у объявлений ЭТОЙ категории»
 ```
 category_attributes
 ├── id (PK)
@@ -101,7 +96,6 @@ ad_attribute_values
 ├── value_str (VARCHAR, nullable)
 ├── value_bool (BOOL, nullable)
 ```
-
 
 ### tags — теги (семантика)
 ```
