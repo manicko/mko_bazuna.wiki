@@ -1,16 +1,39 @@
 ```
-django==5.1.2  # Core framework
-psycopg2-binary==2.9.9  # Для PostgreSQL
-django-allauth==0.63.6  # Регистрация с Telegram/phone
-django-filter==24.3  # Фильтры по категориям/городам
-django-mptt==0.16.0  # Иерархическая категоризация
-django-haystack==3.3.0  # Гибкий поиск
-whoosh==2.7.4  # Локальный search backend для MVP
-djangorestframework==3.15.2  # API для Telegram интеграции
-telethon  # Бот для размещения объявлений
-celery==5.4.0  # Опционально для async задач (фильтры объявлений)
-redis==5.1.1  # Для Celery (если используем)
-pytest==8.3.3  # Тесты для надежности
-pydantic
+# Web framework (stable and scalable)
+django==5.1.2 
+
+# Database driver
+psycopg2-binary==2.9.9
+
+# Authentication/Registration via Telegram
+django-allauth==0.63.6
+
+# Filtering
+django-filter==24.3
+
+# Hierarchical categorization
+django-mptt==0.16.0
+
+# Search
+# For MVP лучше использовать PostgreSQL встроенный поиск (без внешнего search engine),
+# но оставляем haystack и whoosh как доп. вариант:
+django-haystack==3.3.0
+whoosh==2.7.4
+
+# API
+djangorestframework==3.15.2
+
+# Telegram bot
+telethon>=1.0
+
+# Async task queue (опционально)
+celery==5.4.0
+redis==5.1.1
+
+# Testing
+pytest==8.3.3
+
+# Images
+Pillow>=10.2
 
 ```
