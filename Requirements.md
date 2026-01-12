@@ -15,8 +15,6 @@ django-filter==24.3
 django-mptt==0.16.0
 
 # Search
-# For MVP лучше использовать PostgreSQL встроенный поиск (без внешнего search engine),
-# но оставляем haystack и whoosh как доп. вариант:
 django-haystack==3.3.0
 whoosh==2.7.4
 
