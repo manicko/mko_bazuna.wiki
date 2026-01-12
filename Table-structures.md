@@ -1,14 +1,15 @@
-Принципы:
-Одна таблица объявлений
-Дерево категорий
-Атрибуты зависят от категории
-Теги — вспомогательные
-Поиск — отдельный слой
-Пользователь — единый, с Telegram, Один пользователь = Telegram-аккаунт
+## Принципы
+- Одна таблица объявлений
+- Дерево категорий
+- Атрибуты зависят от категории
+- Теги — вспомогательные
+- Поиск — отдельный слой
+- Пользователь — единый, с Telegram
+- Один пользователь = один Telegram-аккаунт
 
-Основные таблицы и связи (верхний уровень)
-users
+### Основные таблицы и связи (верхний уровень)
 
+```
 users
  └── ads
       ├── categories
@@ -18,9 +19,12 @@ users
       ├── ad_tags
       │     └── tags
       └── ad_images
+```
+---
 
-
-**users **— пользователи
+### users 
+— пользователи
+```
 users
 ├── id (PK)
 ├── telegram_id (BIGINT, UNIQUE)
@@ -28,9 +32,12 @@ users
 ├── username (VARCHAR)
 ├── is_verified (BOOL)
 ├── created_at (TIMESTAMP)
+```
 
-**ads **— объявления (ЕДИНАЯ таблица)
+### ads 
+— объявления (ЕДИНАЯ таблица)
 
+```
 ads
 ├── id (PK)
 ├── user_id (FK → users.id)
@@ -45,37 +52,47 @@ ads
 ├── updated_at
 ├── published_at
 ├── search_vector (TSVECTOR)
+```
 
-**categories **— категории (дерево)
+### categories
+ — категории (дерево)
+```
 categories
 ├── id (PK)
 ├── name (VARCHAR)
 ├── slug (VARCHAR)
 ├── parent_id (FK → categories.id, NULL)
-├── path (VARCHAR)        # electronics.phones.apple
-├── level (INT)           # 0 / 1 / 2 / 3
+├── path (VARCHAR) # electronics.phones.apple
+├── level (INT) # 0 / 1 / 2 / 3
 ├── is_active (BOOL)
-
+```
 path — очень важно для фильтрации
 
-**category_attributes **— атрибуты категории
-«Какие поля должны быть у объявлений ЭТОЙ категории»
+
+### category_attributes
+
+— атрибуты категории, «какие поля должны быть у объявлений ЭТОЙ категории»
+
+```
 category_attributes
 ├── id (PK)
 ├── category_id (FK → categories.id)
-├── name (VARCHAR)           # площадь, год, пробег
+├── name (VARCHAR) # площадь, год, пробег
 ├── slug (VARCHAR)
 ├── type (int | bool | str | choice)
 ├── is_required (BOOL)
 ├── choices (JSONB, nullable)
+```
+
+Примеры:
+- квартира → площадь, этаж  
+- авто → год, пробег  
+- услуги → формат работы  
 
 
-Например:
-квартира → площадь, этаж 
-авто → год, пробег
-услуги → формат работы
-
-**ad_attribute_values **— значения атрибутов объявления
+### ad_attribute_values
+ — значения атрибутов объявления
+```
 ad_attribute_values
 ├── id (PK)
 ├── ad_id (FK → ads.id)
@@ -83,33 +100,48 @@ ad_attribute_values
 ├── value_int (INT, nullable)
 ├── value_str (VARCHAR, nullable)
 ├── value_bool (BOOL, nullable)
+```
 
 
-**tags **— теги (семантика)
+### tags — теги (семантика)
+```
 tags
 ├── id (PK)
 ├── name (VARCHAR)
 ├── normalized (VARCHAR)
+```
 
 Примеры:
 iphone, айфон, apple, ремонт, срочно
 
-**ad_tags **— связь объявлений и тегов
+
+
+### ad_tags
+ — связь объявлений и тегов
+```
 ad_tags
 ├── ad_id (FK → ads.id)
 ├── tag_id (FK → tags.id)
+```
 
-Many-to-Many 
-Чаще автоматические, не пользовательские
+- Связь: Many-to-Many
+- Чаще **автоматические**, не пользовательские
 
-**cities **— города
+
+## **cities** — города
+
+cities
 ├── id (PK)
 ├── name (VARCHAR)
 ├── region (VARCHAR)
 ├── slug (VARCHAR)
 
+yaml
+Copy code
 
-**ad_images **— изображения
+---
+
+## **ad_images** — изображения
 
 ad_images
 ├── id (PK)
@@ -117,12 +149,17 @@ ad_images
 ├── image (FILE / URL)
 ├── position (INT)
 
+pgsql
+Copy code
 
- search (логика, не таблица)
+---
+
+## Поиск (логика, не таблица)
+
 Используется:
-search_vector в ads
-GIN index
-pg_trgm для опечаток
-(title + description + tags + category.name)
+- `search_vector` в `ads`
+- `GIN index`
+- `pg_trgm` для опечаток
 
-
+Поисковое наполнение:
+title + description + tags + category.namez
