@@ -128,34 +128,28 @@ ad_tags
 - Чаще **автоматические**, не пользовательские
 
 
-## **cities** — города
-
+### cities
+ — города
+```
 cities
 ├── id (PK)
 ├── name (VARCHAR)
 ├── region (VARCHAR)
 ├── slug (VARCHAR)
+```
 
-yaml
-Copy code
+### ad_images
+ — изображения
 
----
-
-## **ad_images** — изображения
-
+```
 ad_images
 ├── id (PK)
 ├── ad_id (FK → ads.id)
 ├── image (FILE / URL)
 ├── position (INT)
+```
 
-pgsql
-Copy code
-
----
-
-## Поиск (логика, не таблица)
-
+### Поиск (логика, не таблица)
 Используется:
 - `search_vector` в `ads`
 - `GIN index`
