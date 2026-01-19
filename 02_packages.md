@@ -6,43 +6,56 @@
 *  API: DRF
 *  Telegram bot: telethon
 *  Background jobs: Celery + Redis
-*  Frontend: Django Templates + HTMX + Alpine.js (или SPA на DRF API)
+*  Frontend: Django Templates + HTMX + Alpine.js (или SPA на DRF API), Tailwind CSS + daisyUI
 
 ```
-# Web framework (stable and scalable)
-django==5.1.2 
+# Core / Web
+django==5.1.2                    
 
-# Database driver
-psycopg2-binary==2.9.9
+# Database / Drivers
+psycopg2-binary==2.9.9            
 
-# Authentication/Registration via Telegram
-django-allauth==0.63.6
+# Authentication
+django-allauth==0.63.6            
 
-# Filtering
-django-filter==24.3
+# Models / Utils
+django-mptt==0.16.0               # Древовидные категории
+django-filter==24.3               # Фильтры в списках / API
 
-# Hierarchical categorization
-django-mptt==0.16.0
 
 # Search
 django-haystack==3.3.0
-whoosh==2.7.4
+whoosh==2.7.4                     # Локальный поиск без ES
 
-# API
+# API 
 djangorestframework==3.15.2
 
-# Telegram bot
-telethon>=1.0
 
-# Async task queue (опционально)
-celery==5.4.0
-redis==5.1.1
+# Telegram integration
+telethon>=1.36.0                  
 
-# Testing
-pytest==8.3.3
 
-# Images
-Pillow>=10.2
+# Tasks 
+celery==5.4.0                     # Фоновые задачи
+redis==5.1.1                      # Брокер/кеш
+
+
+# Frontend / Styling 
+django-tailwind==4.4.2            # Tailwind + daisyUI + standalone CLI 
+django-htmx==1.19.0               
+
+
+# Images / Media
+pillow>=10.4.0                    
+
+# Testing / Dev tools
+pytest==8.3.3                     # Тесты
+pytest-django==4.9.0              # Django fixtures / client для pytest
+pytest-factoryboy==2.7.0          # Фабрики моделей
+
+
+# Linting / Formatting 
+ruff==0.9.0                       
 
 ```
 
