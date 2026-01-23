@@ -5,11 +5,7 @@ mko_bazuna/                        # корень репозитория
 ├── src/                           # всё исходники здесь (современный подход, удобно с uv/poetry)
 │   ├── backend/                   # основной Django-проект
 │   │   ├── config/                # проектные настройки
-│   │   │   ├── settings/
-│   │   │   │   ├── __init__.py
-│   │   │   │   ├── base.py
-│   │   │   │   ├── dev.py
-│   │   │   │   └── prod.py
+│   │   │   ├── settings.py
 │   │   │   ├── urls.py
 │   │   │   ├── asgi.py
 │   │   │   └── wsgi.py
